@@ -41,6 +41,11 @@ export function validateConfig(raw) {
     if (!questions.some((q) => q.fields.includes(f.key))) fail(`field "${f.key}" has no question in "questions"`);
   }
 
+  const keys = all.map((f) => f.key);
+  const ownerColumns = (raw.ownerColumns ?? keys).map((c) => (c && typeof c === 'object' ? c.key : c));
+  if (!Array.isArray(ownerColumns) || ownerColumns.some((k) => !keys.includes(k))) fail('"ownerColumns" may list only field keys');
+  const ordered = [...new Set([...ownerColumns, ...keys])].map((k) => all.find((f) => f.key === k));
+
   const t = raw.texts ?? {};
   const texts = {};
   for (const k of ['priceOrAvailability', 'unknown', 'summaryIntro', 'summaryAsk', 'closing', 'afterClosing', 'limit', 'notProvided']) {
@@ -61,6 +66,7 @@ export function validateConfig(raw) {
     fields,
     optionalFields,
     questions,
+    ownerColumns: ordered,
     texts,
     maxAgentMessages: max,
   });

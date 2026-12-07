@@ -167,7 +167,7 @@ export async function createApp({
       if (path === '/api/owner/leads' && req.method === 'GET') {
         requireOwner(req);
         const leads = await store.listLeads();
-        return send(200, { leads: leads.map(ownerLead), fields: [...config.fields, ...config.optionalFields] });
+        return send(200, { leads: leads.map(ownerLead), fields: config.ownerColumns });
       }
 
       const ownerMatch = path.match(/^\/api\/owner\/leads\/([0-9a-f-]{36})\/messages$/i);

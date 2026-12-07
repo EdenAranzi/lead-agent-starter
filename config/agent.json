@@ -36,6 +36,8 @@
     { "fields": ["name", "phone"], "text": "איך קוראים לך, ולאיזה מספר טלפון לחזור?" }
   ],
 
+  "ownerColumns": ["name", "phone", "event_type", "date", "area", "guests", "dietary", "special_requests"],
+
   "texts": {
     "priceOrAvailability": "[שם בעל העסק] יחזור אליך עם הצעה מסודרת אחרי שנשלים את הפרטים.",
     "unknown": "את זה אני לא יכול לאשר מכאן, [שם בעל העסק] יחזור אליך עם תשובה.",
