@@ -1,0 +1,35 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>צ׳אט לידים</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <p class="eyebrow">צ׳אט לידים</p>
+      <h1 id="business">…</h1>
+      <p class="sub">כתבו לנו על האירוע ונחזור אליכם עם הצעה מסודרת.</p>
+    </header>
+
+    <section class="card chat" aria-label="שיחה">
+      <header class="chat-head">
+        <span class="dot" aria-hidden="true"></span>
+        <p id="status" role="status">מחובר</p>
+        <button id="reset" type="button" class="ghost">שיחה חדשה</button>
+      </header>
+      <div id="log" class="log" role="log" aria-live="polite"></div>
+      <form id="form" class="composer" autocomplete="off">
+        <label class="sr-only" for="message">הודעה</label>
+        <input id="message" maxlength="1000" placeholder="כתבו הודעה…" required>
+        <button type="submit" class="primary">שליחה</button>
+      </form>
+      <p class="note" id="note">גרסת ניסיון: השתמשו בפרטים לדוגמה בלבד.</p>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

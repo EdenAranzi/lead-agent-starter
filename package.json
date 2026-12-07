@@ -1,0 +1,18 @@
+{
+  "name": "lead-agent-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small lead agent starter: customer chat, owner view, Neon storage, Gemini free tier.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "scenarios": "node --env-file-if-exists=.env scripts/scenarios.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

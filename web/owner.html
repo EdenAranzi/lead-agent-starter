@@ -1,0 +1,44 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>הלידים שלי</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page wide">
+    <header class="top">
+      <p class="eyebrow">מסך בעל העסק</p>
+      <h1>הלידים שלי</h1>
+      <p class="sub">כל ליד שהסוכן אסף, עם מה שחסר ועם השיחה המלאה.</p>
+    </header>
+
+    <form id="login" class="card login" autocomplete="off">
+      <label for="password">סיסמת בעל העסק (OWNER_PASSWORD)</label>
+      <div class="row">
+        <input id="password" type="password" required>
+        <button class="primary" type="submit">כניסה</button>
+      </div>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+
+    <section id="board" class="board" hidden>
+      <div class="card">
+        <div class="board-head">
+          <h2>לידים</h2>
+          <button id="refresh" class="ghost" type="button">רענון</button>
+        </div>
+        <div class="table-wrap"><table id="leads"></table></div>
+        <p id="empty" class="note" hidden>עוד אין לידים. פתחו את הצ׳אט בלשונית אחרת ושלחו פנייה לדוגמה.</p>
+      </div>
+      <aside class="card chat owner-chat" aria-label="השיחה עם הלקוח">
+        <header class="chat-head"><p id="chat-title">בחרו ליד כדי לראות את השיחה</p></header>
+        <div id="transcript" class="log"></div>
+      </aside>
+    </section>
+  </main>
+  <script src="/owner.js" defer></script>
+</body>
+</html>
